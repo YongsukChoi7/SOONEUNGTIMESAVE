@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수능 비문학 시간관리 완전 전략 | 70점대 실전 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E1117;
+  --bg-card: #161B27;
+  --bg-elevated: #1C2333;
+  --bg-hover: #222B3E;
+  --accent: #F0B429;
+  --accent-dim: rgba(240,180,41,0.12);
+  --accent-mid: rgba(240,180,41,0.25);
+  --blue: #4A90D9;
+  --blue-dim: rgba(74,144,217,0.12);
+  --green: #2ECC71;
+  --green-dim: rgba(46,204,113,0.12);
+  --red: #E74C3C;
+  --red-dim: rgba(231,76,60,0.12);
+  --orange: #E67E22;
+  --orange-dim: rgba(230,126,34,0.12);
+  --purple: #9B59B6;
+  --purple-dim: rgba(155,89,182,0.12);
+  --text: #E8EAF0;
+  --text-sub: #9BA3B8;
+  --text-muted: #5D6680;
+  --border: rgba(255,255,255,0.07);
+  --border-light: rgba(255,255,255,0.12);
+  --sans: 'Noto Sans KR', sans-serif;
+  --serif: 'Noto Serif KR', serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+
+/* ── TOPNAV ── */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14,17,23,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 max(24px, calc((100vw - 1100px)/2));
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topnav::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .03em;
+  white-space: nowrap;
+  padding: 16px 20px 16px 0;
+  border-right: 1px solid var(--border);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.nav-link:hover { color: var(--text-sub); }
+.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: .5;
+}
+
+/* ── LAYOUT ── */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(240,180,41,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-mid);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 20px;
+  letter-spacing: .04em;
+}
+.hero-badge::before { content: '▶'; font-size: 9px; }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  letter-spacing: -.02em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-sub);
+  max-width: 580px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  min-width: 140px;
+}
+.stat-card .num {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--serif);
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-card .lbl {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  margin-bottom: 36px;
+}
+.section-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-top: 10px;
+  max-width: 640px;
+  line-height: 1.8;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+.card + .card { margin-top: 12px; }
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+@media (max-width: 640px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: .03em;
+}
+.badge-red   { background: var(--red-dim);    color: var(--red);    border: 1px solid rgba(231,76,60,.25); }
+.badge-amber { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(230,126,34,.25); }
+.badge-green { background: var(--green-dim);  color: var(--green);  border: 1px solid rgba(46,204,113,.25); }
+.badge-blue  { background: var(--blue-dim);   color: var(--blue);   border: 1px solid rgba(74,144,217,.25); }
+.badge-gold  { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-mid); }
+
+/* ── ALERT BOXES ── */
+.alert {
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.alert-icon { flex-shrink: 0; font-size: 15px; margin-top: 2px; }
+.alert-red    { background: var(--red-dim);    border: 1px solid rgba(231,76,60,.25);    color: #F1948A; }
+.alert-amber  { background: var(--orange-dim); border: 1px solid rgba(230,126,34,.25);  color: #F0A500; }
+.alert-blue   { background: var(--blue-dim);   border: 1px solid rgba(74,144,217,.25);   color: #85C1E9; }
+.alert-green  { background: var(--green-dim);  border: 1px solid rgba(46,204,113,.25);   color: #7DCEA0; }
+
+/* ── STEP ROWS ── */
+.step-list { display: flex; flex-direction: column; gap: 10px; }
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-num.accent { background: var(--accent-dim); color: var(--accent); }
+.step-num.blue   { background: var(--blue-dim);   color: var(--blue); }
+.step-num.green  { background: var(--green-dim);  color: var(--green); }
+.step-num.red    { background: var(--red-dim);    color: var(--red); }
+
+.step-body { flex: 1; font-size: 14px; line-height: 1.75; color: var(--text-sub); }
+.step-body strong { color: var(--text); font-weight: 500; }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ── TABLE ROWS ── */
+.trow {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.trow:last-child { border-bottom: none; }
+.tcol-label {
+  min-width: 100px; flex-shrink: 0;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  margin-top: 2px;
+}
+.tcol-body { flex: 1; font-size: 13.5px; color: var(--text-sub); line-height: 1.7; }
+.tcol-badge { flex-shrink: 0; margin-top: 2px; }
+
+/* ── TIME BAR ── */
+.time-bar-wrap { margin: 16px 0; }
+.time-bar {
+  display: flex;
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 44px;
+  border: 1px solid var(--border);
+}
+.time-seg {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  cursor: default;
+  transition: filter .2s;
+  line-height: 1.4;
+}
+.time-seg:hover { filter: brightness(1.15); }
+.time-seg .seg-name { font-size: 11px; }
+.time-seg .seg-min { font-size: 12px; font-weight: 700; }
+
+.seg-blue    { background: rgba(74,144,217,0.6);   color: #AED6F1; }
+.seg-green   { background: rgba(46,204,113,0.6);  color: #A9DFBF; }
+.seg-purple  { background: rgba(155,89,182,0.6);   color: #D7BDE2; }
+.seg-gray    { background: rgba(93,102,128,0.6);   color: #BFC9CA; }
+
+/* ── PROGRESS BARS ── */
+.prog-row {
+  display: flex; align-items: center; gap: 12px;
+  margin: 8px 0;
+}
+.prog-label { font-size: 13px; color: var(--text-sub); min-width: 90px; flex-shrink: 0; }
+.prog-bg {
+  flex: 1; height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px; overflow: hidden;
+}
+.prog-fill { height: 100%; border-radius: 3px; transition: width .5s ease; }
+.prog-val { font-size: 13px; font-weight: 500; min-width: 32px; text-align: right; }
+
+/* ── CHECK ITEMS ── */
+.check-list { display: flex; flex-direction: column; gap: 0; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .15s;
+  border-radius: 4px;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { background: var(--bg-hover); margin: 0 -8px; padding: 14px 8px; }
+.check-box {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 5px;
+  flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+  font-size: 12px;
+}
+.check-box.on { background: var(--red); border-color: var(--red); color: white; }
+.check-text { flex: 1; }
+.check-main { font-size: 14px; color: var(--text); font-weight: 500; line-height: 1.5; }
+.check-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.6; }
+.check-tag { margin-left: 8px; }
+
+/* ── DIAG RESULT ── */
+.diag-result {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; gap: 20px;
+}
+.diag-score {
+  font-size: 48px; font-weight: 700;
+  font-family: var(--serif);
+  line-height: 1; flex-shrink: 0;
+  min-width: 60px; text-align: center;
+}
+.diag-body { flex: 1; }
+.diag-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.diag-desc { font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+
+/* ── PHASE CARDS (훈련 계획) ── */
+.phase-grid { display: flex; flex-direction: column; gap: 0; }
+.phase-item {
+  display: flex; gap: 0;
+  position: relative;
+}
+.phase-left {
+  display: flex; flex-direction: column; align-items: center;
+  width: 56px; flex-shrink: 0;
+}
+.phase-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  z-index: 1; margin-top: 4px;
+  flex-shrink: 0;
+}
+.phase-line {
+  width: 2px;
+  background: var(--border);
+  flex: 1;
+  margin-top: 4px;
+}
+.phase-item:last-child .phase-line { display: none; }
+
+.phase-right {
+  flex: 1;
+  padding: 0 0 32px 16px;
+}
+.phase-week {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.phase-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--text); margin-bottom: 10px;
+  font-family: var(--serif);
+}
+.phase-tasks { display: flex; flex-direction: column; gap: 7px; }
+.phase-task {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13.5px; color: var(--text-sub); line-height: 1.65;
+}
+.phase-task::before {
+  content: '→';
+  color: var(--accent);
+  flex-shrink: 0;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+/* ── PATTERN CARDS ── */
+.pattern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .pattern-grid { grid-template-columns: 1fr; } }
+
+.pattern-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.pattern-type {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.pattern-title {
+  font-size: 14px; font-weight: 500;
+  color: var(--text); margin-bottom: 6px;
+}
+.pattern-body {
+  font-size: 13px; color: var(--text-sub);
+  line-height: 1.7;
+}
+
+/* ── KILL BOX ── */
+.kill-signal {
+  display: flex; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.kill-signal:last-child { border-bottom: none; }
+.kill-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--red-dim);
+  border: 1px solid rgba(231,76,60,.3);
+  color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  flex-shrink: 0; margin-top: 1px;
+}
+.kill-text { font-size: 14px; color: var(--text-sub); line-height: 1.7; flex: 1; }
+.kill-text strong { color: var(--text); font-weight: 500; }
+
+/* ── WRONG PATTERN ── */
+.wrong-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.wrong-row:last-child { border-bottom: none; }
+.wrong-x {
+  color: var(--red); font-size: 18px;
+  font-weight: 700; flex-shrink: 0; width: 24px;
+  text-align: center;
+}
+.wrong-body { font-size: 13.5px; color: var(--text-sub); line-height: 1.6; flex: 1; }
+.wrong-body strong { color: var(--text); font-weight: 500; }
+
+/* ── TABS ── */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 10px 18px; font-size: 13.5px; font-weight: 500;
+  color: var(--text-muted); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all .2s;
+  background: none; border-top: none; border-left: none; border-right: none;
+  font-family: var(--sans);
+}
+.tab-btn:hover { color: var(--text-sub); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.tab-panel { display: none; animation: fadeUp .2s ease; }
+.tab-panel.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── FIELD CARDS (분야별) ── */
+.field-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.field-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+.field-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.field-title { font-size: 15px; font-weight: 700; }
+.field-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.tip-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-item {
+  display: flex; gap: 8px;
+  font-size: 13.5px; color: var(--text-sub); line-height: 1.7;
+}
+.tip-item::before {
+  content: '▸';
+  color: var(--accent);
+  flex-shrink: 0;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* ── SCORE TABLE ── */
+.score-grid {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 0;
+}
+.sg-row {
+  display: contents;
+}
+.sg-row > * {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+}
+.sg-row:last-child > * { border-bottom: none; }
+.sg-num { font-size: 20px; font-weight: 700; font-family: var(--serif); }
+.sg-desc { font-size: 13.5px; color: var(--text-sub); line-height: 1.7; }
+.sg-tag { justify-content: flex-end; }
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+}
+.footer-text { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+.footer-em { color: var(--accent); font-weight: 500; }
+
+/* ── ANIMATE IN ── */
+.appear {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.appear.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── PRINT ── */
+@media print {
+  .topnav, .footer { display: none; }
+  .section { border: none; padding: 40px 0; }
+  body { background: white; color: #111; }
+  .card, .field-card, .phase-right { background: white; border: 1px solid #ddd; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ── TOPNAV ── -->
+<nav class="topnav">
+  <div class="nav-logo">비문학 전략 가이드</div>
+  <a href="#diag"   class="nav-link active"><span class="nav-dot"></span>자가진단</a>
+  <a href="#time"   class="nav-link"><span class="nav-dot"></span>시간 배분</a>
+  <a href="#read"   class="nav-link"><span class="nav-dot"></span>독해 루틴</a>
+  <a href="#choice" class="nav-link"><span class="nav-dot"></span>선지 처리</a>
+  <a href="#killer" class="nav-link"><span class="nav-dot"></span>킬러 전략</a>
+  <a href="#drill"  class="nav-link"><span class="nav-dot"></span>단계별 훈련</a>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="wrap">
+<section class="hero appear">
+  <div class="hero-badge">70점대 수험생 · 고3 · N수생 실전 전략</div>
+  <h1>수능 비문학<br><em>시간 관리 완전 전략</em></h1>
+  <p class="hero-sub">
+    비문학에서 시간이 부족한 이유는 "빠르게 읽는 기술"이 없어서가 아니다.<br>
+    읽는 방식 자체에 시간을 잡아먹는 구멍이 있다. 그 구멍을 정확히 진단하고, 단계별로 닫는다.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">80분</div>
+      <div class="lbl">수능 국어 전체 시간</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">38분</div>
+      <div class="lbl">비문학 권장 배분 시간</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">3~4개</div>
+      <div class="lbl">비문학 내 3점 킬러 문항</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">2→1</div>
+      <div class="lbl">현실 가능 등급 목표</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1 : 자가진단
+═══════════════════════════════════════════════ -->
+<section id="diag" class="section appear">
+  <div class="section-header">
+    <div class="section-num">SECTION 01</div>
+    <h2 class="section-title">자가진단 — 내 시간 낭비의 진짜 원인</h2>
+    <p class="section-desc">
+      처방보다 진단이 먼저다. 아래 항목 중 해당하는 것을 체크하면 지금 가장 시급한 처방이 무엇인지 자동으로 드러난다.
+    </p>
+  </div>
+
+  <div class="alert alert-amber">
+    <span class="alert-icon">⚠</span>
+    <span>체크 전에 솔직하게 판단해야 한다. 평소 공부할 때가 아닌 <strong>실제 시험 볼 때</strong> 일어나는 일을 기준으로 체크할 것.</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">시간 부족 원인 체크리스트</div>
+    <div class="check-list" id="checkList">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">
+          <div class="check-main">지문을 읽다가 앞 문단으로 자주 되돌아간다</div>
+          <div class="check-sub">원인: 1독에서 정보 흡수 실패 → 독해 집중도 문제. 읽으면서 머릿속에 정보가 쌓이지 않는 상태.</div>
+        </div>
+        <div class="check-tag"><span class="badge badge-red">독해력</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">
+          <div class="check-main">지문을 이해했는데도 문제 풀다 다시 지문을 찾아본다</div>
+          <div class="check-sub">원인: 정보 위치 파악 없이 독해 → 메모·표시 훈련이 안 돼 있음. 지문을 읽을 때 구조가 머릿속에 없음.</div>
+        </div>
+        <div class="check-tag"><span class="badge badge-amber">독해습관</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">
+          <div class="check-main">선지 2개가 계속 헷갈려서 1분 이상 소비한다</div>
+          <div class="check-sub">원인: 지문 근거 없이 감으로 판단하는 습관 → 선지 처리 방식 교정 필요. 모든 정답은 지문 특정 문장이 근거.</div>
+        </div>
+        <div class="check-tag"><span class="badge badge-amber">선지처리</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">
+          <div class="check-main">3점짜리 문제에 5분 이상 쓰다가 시간이 없어진다</div>
+          <div class="check-sub">원인: 킬러 포기 타이밍 기준이 없음 → 2점짜리 3개를 구하는 게 수학적으로 더 이익임을 인식 못 한 상태.</div>
+        </div>
+        <div class="check-tag"><span class="badge badge-red">전략</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">
+          <div class="check-main">과학·기술 지문은 읽어도 무슨 내용인지 잘 모르겠다</div>
+          <div class="check-sub">원인: 분야별 독해 접근법 미숙 + 배경지식 부족 → 더 근본적인 훈련이 필요한 단계.</div>
+        </div>
+        <div class="check-tag"><span class="badge badge-red">독해력</span></div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="check-text">
+          <div class="check-main">시간이 없어서 마지막 지문을 거의 못 풀고 찍는다</div>
+          <div class="check-sub">원인: 풀이 순서 + 전체 시간 배분 전략 부재 → 순서만 바꿔도 이 문제는 즉시 개선 가능.</div>
+        </div>
+        <div class="check-tag"><span class="badge badge-amber">전략</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 진단 결과 -->
+  <div class="diag-result" id="diagResult">
+    <div class="diag-score" id="diagScore" style="color:var(--text-muted)">0</div>
+    <div class="diag-body">
+      <div class="diag-title" id="diagTitle">항목을 체크하면 진단 결과가 표시됩니다</div>
+      <div class="diag-desc" id="diagDesc">위 체크리스트에서 해당 항목을 선택하세요.</div>
+    </div>
+    <div id="diagBadge"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="card-label">체크 수에 따른 처방 방향</div>
+    <div class="score-grid">
+      <div class="sg-row">
+        <div class="sg-num" style="color:var(--red)">4개+</div>
+        <div class="sg-desc">독해 습관이 뿌리째 잘못 들어있다. 기술 습득보다 루틴 교정이 먼저다. 지금 당장 빠른 독해를 목표로 잡으면 안 된다.</div>
+        <div class="sg-tag"><span class="badge badge-red">긴급 교정</span></div>
+      </div>
+      <div class="sg-row">
+        <div class="sg-num" style="color:var(--orange)">2~3개</div>
+        <div class="sg-desc">특정 구간에서 시간이 새고 있다. 해당 탭(독해 루틴·선지 처리·킬러 전략)을 집중적으로 교정하면 2~4주 내 개선 가능.</div>
+        <div class="sg-tag"><span class="badge badge-amber">집중 교정</span></div>
+      </div>
+      <div class="sg-row">
+        <div class="sg-num" style="color:var(--green)">1개</div>
+        <div class="sg-desc">기본 독해력은 갖춰진 상태다. 시간 배분과 킬러 전략 조정만으로 1~2등급 안착 충분히 가능하다.</div>
+        <div class="sg-tag"><span class="badge badge-green">전략 조정</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2 : 시간 배분
+═══════════════════════════════════════════════ -->
+<section id="time" class="section appear">
+  <div class="section-header">
+    <div class="section-num">SECTION 02</div>
+    <h2 class="section-title">80분 시간 배분 전략</h2>
+    <p class="section-desc">
+      시험 전 시간 설계 없이 들어가면 비문학에서 시간을 다 소비하고 뒤를 날리는 패턴이 반복된다. 사전 설계가 필수다.
+    </p>
+  </div>
+
+  <div class="alert alert-blue">
+    <span class="alert-icon">ℹ</span>
+    <span>아래 배분은 70점대 기준 권장안이다. 문학이 특히 강하거나 약한 경우 ±5분 조정 가능하지만, 비문학 38분 이하는 절대 내려가면 안 된다.</span>
+  </div>
+
+  <!-- 타임바 -->
+  <div class="card">
+    <div class="card-label">80분 시간 설계도</div>
+    <div class="time-bar-wrap">
+      <div class="time-bar">
+        <div class="time-seg seg-blue"  style="width:18%"><span class="seg-name">화작·언매</span><span class="seg-min">15분</span></div>
+        <div class="time-seg seg-green" style="width:25%"><span class="seg-name">문학</span><span class="seg-min">20분</span></div>
+        <div class="time-seg seg-purple" style="width:47%"><span class="seg-name">비문학</span><span class="seg-min">38분</span></div>
+        <div class="time-seg seg-gray"  style="width:10%"><span class="seg-name">검토</span><span class="seg-min">7분</span></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div>
+        <div class="prog-row">
+          <span class="prog-label">화작·언매</span>
+          <div class="prog-bg"><div class="prog-fill" style="width:18%;background:var(--blue)"></div></div>
+          <span class="prog-val" style="color:var(--blue)">15분</span>
+        </div>
+        <div class="prog-row">
+          <span class="prog-label">문학</span>
+          <div class="prog-bg"><div class="prog-fill" style="width:25%;background:var(--green)"></div></div>
+          <span class="prog-val" style="color:var(--green)">20분</span>
+        </div>
+        <div class="prog-row">
+          <span class="prog-label">비문학</span>
+          <div class="prog-bg"><div class="prog-fill" style="width:47%;background:var(--purple)"></div></div>
+          <span class="prog-val" style="color:var(--purple)">38분</span>
+        </div>
+        <div class="prog-row">
+          <span class="prog-label">최종 검토</span>
+          <div class="prog-bg"><div class="prog-fill" style="width:8%;background:var(--text-muted)"></div></div>
+          <span class="prog-val" style="color:var(--text-muted)">7분</span>
+        </div>
+      </div>
+      <div>
+        <div class="trow">
+          <div class="tcol-label" style="color:var(--blue)">화작·언매</div>
+          <div class="tcol-body">긴장도가 가장 높은 시험 초반. 부담 없는 영역으로 집중력을 서서히 끌어올리는 워밍업 구간.</div>
+        </div>
+        <div class="trow">
+          <div class="tcol-label" style="color:var(--green)">문학</div>
+          <div class="tcol-body">연계 작품 체감 시 10분도 가능. 문학을 빠르게 끝낼수록 비문학에 여유가 생긴다.</div>
+        </div>
+        <div class="trow" style="border-bottom:none">
+          <div class="tcol-label" style="color:var(--purple)">비문학</div>
+          <div class="tcol-body">집중력이 최고조인 시간대. 이 구간이 점수를 결정한다. 38분을 온전히 쏟아야 한다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비문학 내 지문별 시간 컷 -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-label">비문학 지문별 시간 컷 기준</div>
+    <div class="alert alert-red" style="margin-bottom:16px">
+      <span class="alert-icon">🔴</span>
+      <span>이 기준 시간을 초과하면 즉시 다음 지문으로 넘어간다. 미련을 두는 순간 전체 시간 설계가 무너진다.</span>
+    </div>
+    <div class="trow">
+      <div class="tcol-label" style="font-size:15px;font-weight:700">단문 지문</div>
+      <div class="prog-bg" style="flex:1;margin:0 12px"><div class="prog-fill" style="width:45%;background:var(--green)"></div></div>
+      <div style="min-width:80px;font-size:15px;font-weight:700;color:var(--green);text-align:right">최대 8분</div>
+    </div>
+    <div class="trow">
+      <div class="tcol-label" style="font-size:15px;font-weight:700">중문 지문</div>
+      <div class="prog-bg" style="flex:1;margin:0 12px"><div class="prog-fill" style="width:65%;background:var(--blue)"></div></div>
+      <div style="min-width:80px;font-size:15px;font-weight:700;color:var(--blue);text-align:right">최대 12분</div>
+    </div>
+    <div class="trow" style="border-bottom:none">
+      <div class="tcol-label" style="font-size:15px;font-weight:700">(가)(나) 복합</div>
+      <div class="prog-bg" style="flex:1;margin:0 12px"><div class="prog-fill" style="width:85%;background:var(--purple)"></div></div>
+      <div style="min-width:80px;font-size:15px;font-weight:700;color:var(--purple);text-align:right">최대 16분</div>
+    </div>
+  </div>
+
+  <!-- 풀이 순서 -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-label">비문학 내 지문 풀이 순서</div>
+    <div class="step-list" style="margin-top:8px">
+      <div class="step-row">
+        <div class="step-num accent">1</div>
+        <div class="step-body">
+          <strong>독서론 지문</strong> — 분량이 짧고 구조가 단순하다. 멘탈 세팅과 집중력 확보용으로 먼저 처리한다.
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num blue">2</div>
+        <div class="step-body">
+          <strong>(가)(나) 복합 지문</strong> — 문제 수가 가장 많다. 먼저 해결해야 배점 확보에 유리하다.
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num green">3</div>
+        <div class="step-body">
+          <strong>인문·사회 지문</strong> — 친숙한 소재로 흐름을 유지한다. 자신이 약한 분야라면 이 순서를 바꿔도 된다.
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num red">4</div>
+        <div class="step-body">
+          <strong>과학·기술 지문</strong> — 가장 어렵고 시간이 오래 걸린다. 집중력이 남아 있을 때, 충분한 시간을 갖고 마지막에 처리한다.
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-red" style="margin-top:16px;margin-bottom:0">
+      <span class="alert-icon">⚠</span>
+      <span>과학·기술 지문을 앞에 두고 멘탈이 나가는 패턴이 70점대에서 가장 흔하다. 순서 바꾸는 것만으로도 체감이 달라진다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3 : 독해 루틴
+═══════════════════════════════════════════════ -->
+<section id="read" class="section appear">
+  <div class="section-header">
+    <div class="section-num">SECTION 03</div>
+    <h2 class="section-title">독해 루틴 — 1독에서 끝내는 3단계</h2>
+    <p class="section-desc">
+      70점대에서 시간을 가장 많이 잡아먹는 원인 1위는 "지문으로 돌아가는 횟수"다. 1독에서 끝내는 루틴을 만드는 것이 시간 단축의 본질이다.
+    </p>
+  </div>
+
+  <div class="alert alert-amber">
+    <span class="alert-icon">⚠</span>
+    <span>지금부터 설명하는 루틴은 빠르게 읽기 위한 것이 아니다. <strong>지문으로 돌아가지 않기 위한</strong> 것이다. 이 차이를 이해하고 시작해야 효과가 있다.</span>
+  </div>
+
+  <!-- 3단계 루틴 탭 -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('read', 'step1', this)">STEP 1 · 첫 문단 공략</button>
+    <button class="tab-btn" onclick="switchTab('read', 'step2', this)">STEP 2 · 본문 정보처리</button>
+    <button class="tab-btn" onclick="switchTab('read', 'step3', this)">STEP 3 · 문제 진입 전</button>
+    <button class="tab-btn" onclick="switchTab('read', 'field', this)">분야별 전략</button>
+  </div>
+
+  <div id="read-step1" class="tab-panel active">
+    <div class="card">
+      <div class="card-label">STEP 1 — 첫 문단 공략법 (목표: 30~40초)</div>
+      <div class="step-list" style="margin-top:12px">
+        <div class="step-row">
+          <div class="step-num accent">①</div>
+          <div class="step-body"><strong>화제 파악:</strong> "이 글은 무엇에 대한 글인가?" 한 단어 또는 짧은 구로 여백에 메모한다. 예: "광합성 원리" / "공정 거래 개념" / "언어의 자의성"</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num accent">②</div>
+          <div class="step-body"><strong>방향 예측:</strong> 글쓴이가 이 화제에 대해 무엇을 말하려는지 예측한다. "이 글은 A를 설명하는 글인가?" vs "A와 B를 비교하는 글인가?"</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num accent">③</div>
+          <div class="step-body"><strong>핵심어 표시:</strong> 첫 문단에서 가장 중요해 보이는 개념어·대상·인물 1~2개에 동그라미. 이게 이후 전체 지문의 축이 된다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-blue" style="margin-top:12px">
+      <span class="alert-icon">ℹ</span>
+      <span>첫 문단을 놓치면 이후 전체 독해가 흐릿해진다. 30초가 걸리더라도 첫 문단은 반드시 이해하고 넘어간다. 이 30초가 뒤에서 2분을 아껴준다.</span>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-label">실제 적용 예시</div>
+      <div class="trow">
+        <div class="tcol-label">첫 문단 읽기 전</div>
+        <div class="tcol-body">그냥 첫 줄부터 읽기 시작 → 중반부에서 "이게 뭔 얘기였지?" 하며 처음으로 돌아감</div>
+      </div>
+      <div class="trow" style="border-bottom:none">
+        <div class="tcol-label">루틴 적용 후</div>
+        <div class="tcol-body">첫 문단에서 "열역학 제2법칙 설명하는 글" 메모 → 이후 각 문단의 위치가 머릿속에서 잡힘 → 재독 없이 진행</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="read-step2" class="tab-panel">
+    <div class="card">
+      <div class="card-label">STEP 2 — 본문 정보처리 루틴</div>
+      <div class="step-list" style="margin-top:12px">
+        <div class="step-row">
+          <div class="step-num blue">①</div>
+          <div class="step-body"><strong>대립 개념 표시:</strong> A↔B 구조가 나오면 즉시 표시. 예: "전통론 ↔ 현대론", "A세포 ↔ B세포", "갑 ↔ 을 방식". 이 구분이 문제의 80%에서 활용된다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num blue">②</div>
+          <div class="step-body"><strong>지시어 연결:</strong> "이것", "이러한", "이 방식", "해당" 등이 나오면 가리키는 것을 바로 연결한다. 선지에서 지시어 함정이 자주 나온다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num blue">③</div>
+          <div class="step-body"><strong>문단별 3초 요약:</strong> 각 문단이 끝날 때마다 "이 문단의 핵심이 뭐야?" 3초 정리. 여백에 두 단어로 메모. 예: "②원리설명" "③반론제기" "④재반박"</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num blue">④</div>
+          <div class="step-body"><strong>숫자·수식 처리:</strong> 숫자와 수식이 나오면 그 의미(무엇을 나타내는지)만 파악한다. 암기하려 들지 말 것. 필요할 때 돌아와서 확인하는 것이 효율적이다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num blue">⑤</div>
+          <div class="step-body"><strong>재독 한계 규칙:</strong> 이해가 안 되는 문장에서 3회 이상 재독했다면 그냥 넘어간다. 후반부를 읽으면 대부분 해결된다. 한 문장에서 멈추지 않는다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-label">메모·표시 방법 구체 예시</div>
+      <div class="trow">
+        <div class="tcol-label">동그라미 ○</div>
+        <div class="tcol-body">핵심 개념어, 이 지문에서 가장 중요하게 다루는 대상. 이 개념에 대한 설명이 문제가 된다.</div>
+      </div>
+      <div class="trow">
+        <div class="tcol-label">밑줄 ─</div>
+        <div class="tcol-body">각 문단의 중심 문장. 한 문단에 하나만 긋는다. 두 개 이상 긋기 시작하면 의미가 없어진다.</div>
+      </div>
+      <div class="trow">
+        <div class="tcol-label">화살표 ↔</div>
+        <div class="tcol-body">대립·대조 관계. 두 개념이 어떻게 다른지가 문제의 핵심이 된다.</div>
+      </div>
+      <div class="trow" style="border-bottom:none">
+        <div class="tcol-label">별표 ★</div>
+        <div class="tcol-body">조건·예외 사항. "단, ~의 경우", "만약 ~라면", "예외적으로" 같은 구절. 선지에서 이 조건을 뒤집는 함정이 자주 나온다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="read-step3" class="tab-panel">
+    <div class="card">
+      <div class="card-label">STEP 3 — 문제 진입 전 5초 정리</div>
+      <div class="alert alert-green" style="margin-bottom:16px">
+        <span class="alert-icon">✓</span>
+        <span>지문 독해 완료 직후 문제로 바로 들어가지 않는다. 5초 점검이 이후 지문 재독을 막아준다. 절대 건너뛰지 말 것.</span>
+      </div>
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num green">①</div>
+          <div class="step-body"><strong>화제 확인:</strong> "이 글이 무엇에 대한 글이었는가?" 메모해둔 화제를 눈으로 확인한다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num green">②</div>
+          <div class="step-body"><strong>구조 훑기:</strong> 각 문단에 적어둔 요약 메모를 1~2초 빠르게 훑는다. "전체 흐름이 뭐였지?" 머릿속 지도를 정리한다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num green">③</div>
+          <div class="step-body"><strong>키 포인트 확인:</strong> 대립 구조 ↔, 조건 ★ 표시 위치만 빠르게 눈으로 확인하고 문제로 들어간다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-label">5초 루틴 전·후 비교</div>
+      <div class="trow">
+        <div class="tcol-label" style="color:var(--red)">루틴 없을 때</div>
+        <div class="tcol-body">문제 ① 풀기 → 지문 확인 → 문제 ② 풀기 → 지문 확인 → 5개 문제에 지문 8~12회 재독. 총 소요: +5~7분 낭비</div>
+      </div>
+      <div class="trow" style="border-bottom:none">
+        <div class="tcol-label" style="color:var(--green)">루틴 적용 후</div>
+        <div class="tcol-body">5초 정리 → 문제 ①~③ 지문 재독 없이 처리 → 4~5번만 특정 구간 확인. 총 소요: 동일 지문 2~3분 단축</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="read-field" class="tab-panel">
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon" style="background:var(--blue-dim);color:var(--blue)">⚙</div>
+        <div>
+          <div class="field-title">과학·기술 지문</div>
+          <div class="field-sub">시간 소모 1위 / 70점대에서 가장 어려운 영역</div>
+        </div>
+      </div>
+      <div class="tip-list">
+        <div class="tip-item">작동 순서·단계를 번호로 표시한다. 원리 이해보다 <strong>흐름 파악</strong>이 먼저다.</div>
+        <div class="tip-item">메커니즘의 <strong>입력→과정→출력</strong> 구조를 찾는다. 이 구조가 잡히면 문제의 70%가 풀린다.</div>
+        <div class="tip-item">수치와 공식이 나오면 "<strong>이 수치가 무엇을 나타내는가</strong>"만 파악. 계산 금지.</div>
+        <div class="tip-item">이해가 안 되는 문단은 일단 넘기고 다음 문단에서 다시 대조한다. 앞뒤 맥락이 연결되면 이해되는 경우가 많다.</div>
+        <div class="tip-item">도표·그림이 있으면 반드시 먼저 본다. 텍스트보다 구조를 빠르게 파악할 수 있다.</div>
+      </div>
+    </div>
+
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon" style="background:var(--orange-dim);color:var(--orange)">⚖</div>
+        <div>
+          <div class="field-title">경제·법 지문</div>
+          <div class="field-sub">조건·예외가 핵심 / 오답 함정이 가장 많은 영역</div>
+        </div>
+      </div>
+      <div class="tip-list">
+        <div class="tip-item">조건문 "A이면 B다"를 화살표로 연결한다. 이 조건을 역전시키거나 혼합하는 선지가 오답이다.</div>
+        <div class="tip-item">예외 조항 "단, ~의 경우는 제외", "~에 해당하지 않는 경우"를 <strong>별표 ★로 반드시 표시</strong>. 선지에서 이 예외를 무시하는 함정이 자주 나온다.</div>
+        <div class="tip-item">경제 지문에서 그래프·곡선이 나오면 축 레이블(X축·Y축)을 먼저 확인한다. 무엇이 무엇의 함수인지가 핵심이다.</div>
+        <div class="tip-item">법 지문에서 주체(누가)와 행위(무엇을), 요건(언제)을 구분해서 읽는다. 주체 혼동이 가장 흔한 오답 원인이다.</div>
+      </div>
+    </div>
+
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-icon" style="background:var(--purple-dim);color:var(--purple)">🔍</div>
+        <div>
+          <div class="field-title">인문·철학 지문</div>
+          <div class="field-sub">관점·입장 구분이 핵심 / 관점 수 파악이 먼저</div>
+        </div>
+      </div>
+      <div class="tip-list">
+        <div class="tip-item">관점이 몇 개인지 먼저 파악한다. "갑의 입장에서~" / "이 학파는~" 등 관점 전환 신호어를 포착한다.</div>
+        <div class="tip-item">각 관점의 핵심 주장을 한 줄로 여백에 요약한다. 예: "갑=이성 우선" / "을=감정 우선"</div>
+        <div class="tip-item">같은 의미를 다른 표현으로 반복하는 경우가 많다. "이 개념으로 표현한 것을 저기서는 저 단어로 쓰는구나"라는 연결 훈련이 필요하다.</div>
+        <div class="tip-item">역사적 인물·학파가 나올 때 배경지식으로 판단하지 않는다. <strong>반드시 지문 안에서만 판단</strong>한다. 배경지식이 오히려 오답 함정이 된다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 4 : 선지 처리
+═══════════════════════════════════════════════ -->
+<section id="choice" class="section appear">
+  <div class="section-header">
+    <div class="section-num">SECTION 04</div>
+    <h2 class="section-title">선지 처리 전략 — 근거 없는 판단을 없애라</h2>
+    <p class="section-desc">
+      선지에서 시간이 낭비되는 이유는 하나다. 지문 근거 없이 "그럴 것 같다"는 느낌으로 판단하는 것. 모든 정답은 지문 특정 문장이 근거다.
+    </p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-label">선지 처리 4원칙</div>
+        <div class="step-list" style="margin-top:8px">
+          <div class="step-row">
+            <div class="step-num red">1</div>
+            <div class="step-body"><strong>선지는 지문의 패러프레이징이다:</strong> 낯선 표현이 선지에 나오면 "지문 어디서 이 말을 다른 단어로 썼는가"를 찾는다.</div>
+          </div>
+          <div class="step-row">
+            <div class="step-num red">2</div>
+            <div class="step-body"><strong>오답 유형을 알면 빠르게 지운다:</strong> ① 지문에 없는 내용 추가 ② 인과 역전 ③ 범위 과장 ④ 두 개념 뒤섞기 ⑤ 조건 무시</div>
+          </div>
+          <div class="step-row">
+            <div class="step-num red">3</div>
+            <div class="step-body"><strong>2개 남았을 때 규칙:</strong> "느낌"이 아니라 지문에서 더 구체적인 근거가 있는 것을 고른다. 한 번만 확인하고 결정한다.</div>
+          </div>
+          <div class="step-row">
+            <div class="step-num red">4</div>
+            <div class="step-body"><strong>60초 룰:</strong> 선지 하나에 60초가 넘어가면 일단 넘긴다. 한 문제 최대 1분 30초가 한계다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-label">오답 유형 5가지 — 즉시 지우는 패턴</div>
+        <div class="wrong-row">
+          <div class="wrong-x">✗</div>
+          <div class="wrong-body"><strong>지문 외 추가:</strong> 지문에 없는 내용이 선지에 있다. "상식적으로 맞는 말"이 오답인 경우가 많다.</div>
+        </div>
+        <div class="wrong-row">
+          <div class="wrong-x">✗</div>
+          <div class="wrong-body"><strong>인과 역전:</strong> "A 때문에 B"를 "B 때문에 A"로 뒤집는다. 원인과 결과 관계를 반드시 지문에서 확인한다.</div>
+        </div>
+        <div class="wrong-row">
+          <div class="wrong-x">✗</div>
+          <div class="wrong-body"><strong>범위 과장:</strong> "항상", "모든", "반드시", "절대로" 등이 들어가면 90%는 오답이다. 지문은 대부분 제한적 진술이다.</div>
+        </div>
+        <div class="wrong-row">
+          <div class="wrong-x">✗</div>
+          <div class="wrong-body"><strong>개념 혼합:</strong> A의 특성을 B에 적용하거나 두 개념의 속성을 섞는다. 표시해둔 ↔ 대립 구조를 확인한다.</div>
+        </div>
+        <div class="wrong-row">
+          <div class="wrong-x">✗</div>
+          <div class="wrong-body"><strong>조건 무시:</strong> ★으로 표시한 예외 조건을 무시한 선지. "~를 제외하고", "~의 경우만" 같은 조건이 선지에서 빠진다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 문제 유형별 접근법 -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-label">문제 유형별 구체적 접근법</div>
+    <div class="tabs" style="margin-bottom:20px">
+      <button class="tab-btn active" onclick="switchTab('qtype', 'q1', this)">내용 일치</button>
+      <button class="tab-btn" onclick="switchTab('qtype', 'q2', this)">추론·적용</button>
+      <button class="tab-btn" onclick="switchTab('qtype', 'q3', this)">사례 적용</button>
+      <button class="tab-btn" onclick="switchTab('qtype', 'q4', this)">어휘 의미</button>
+    </div>
+
+    <div id="qtype-q1" class="tab-panel active">
+      <div class="step-list">
+        <div class="step-row"><div class="step-num blue">1</div><div class="step-body"><strong>선지 먼저 읽기:</strong> 5개 선지를 먼저 읽고 각 선지의 키워드를 체크한다.</div></div>
+        <div class="step-row"><div class="step-num blue">2</div><div class="step-body"><strong>위치 검색:</strong> 각 키워드가 지문의 어느 문단에 있는지 빠르게 찾는다. 전체 재독은 절대 금지.</div></div>
+        <div class="step-row"><div class="step-num blue">3</div><div class="step-body"><strong>정밀 대조:</strong> 해당 위치의 1~2문장만 정밀하게 읽고 선지와 대조한다.</div></div>
+        <div class="step-row"><div class="step-num blue">4</div><div class="step-body"><strong>오답 표시:</strong> 지문과 다른 내용이 보이면 즉시 ✗ 표시하고 다음 선지로 넘어간다.</div></div>
+      </div>
+      <div class="alert alert-blue" style="margin-top:12px">
+        <span class="alert-icon">ℹ</span>
+        <span>내용 일치 문제를 처음부터 끝까지 다시 읽으면서 푸는 학생이 많다. 선지 키워드 → 지문 위치 검색 → 정밀 대조 순서로만 풀면 시간이 절반으로 줄어든다.</span>
+      </div>
+    </div>
+
+    <div id="qtype-q2" class="tab-panel">
+      <div class="step-list">
+        <div class="step-row"><div class="step-num blue">1</div><div class="step-body"><strong>지문 근거 의무화:</strong> 반드시 지문 근거를 확인한다. 상식이나 배경지식으로 답하면 90%는 오답 함정이다.</div></div>
+        <div class="step-row"><div class="step-num blue">2</div><div class="step-body"><strong>지문 밖 이탈 금지:</strong> "이 개념을 확장하면 이런 결론이 나오겠지"라는 추론은 위험하다. 지문이 허용하는 범위 안에서만 추론한다.</div></div>
+        <div class="step-row"><div class="step-num blue">3</div><div class="step-body"><strong>강도 체크:</strong> "~할 수 있다"와 "~해야 한다"는 다르다. 지문의 진술 강도와 선지의 강도를 일치시켜 판단한다.</div></div>
+      </div>
+    </div>
+
+    <div id="qtype-q3" class="tab-panel">
+      <div class="step-list">
+        <div class="step-row"><div class="step-num blue">1</div><div class="step-body"><strong>원리 먼저 정리:</strong> 보기의 사례를 읽기 전에 지문에서 제시한 원리·조건·공식을 먼저 정확히 파악한다.</div></div>
+        <div class="step-row"><div class="step-num blue">2</div><div class="step-body"><strong>기계적 대입:</strong> 보기의 사례에 원리를 기계적으로 대입한다. "느낌"이 아닌 "공식" 적용이다.</div></div>
+        <div class="step-row"><div class="step-num blue">3</div><div class="step-body"><strong>조건 확인:</strong> 사례가 원리의 조건을 충족하는지 먼저 확인한다. 조건 불충족이면 원리가 적용되지 않는다.</div></div>
+      </div>
+    </div>
+
+    <div id="qtype-q4" class="tab-panel">
+      <div class="step-list">
+        <div class="step-row"><div class="step-num blue">1</div><div class="step-body"><strong>문맥 우선:</strong> 사전적 의미가 아니라 그 문장에서 어떤 의미로 쓰였는지를 기준으로 한다.</div></div>
+        <div class="step-row"><div class="step-num blue">2</div><div class="step-body"><strong>치환 테스트:</strong> 선지의 어휘를 원래 문장에 넣어본다. 문맥상 어색하지 않으면 정답 후보다.</div></div>
+        <div class="step-row"><div class="step-num blue">3</div><div class="step-body"><strong>시간 제한:</strong> 어휘 문제는 배점이 낮다. 30초 안에 결론 못 내리면 감으로 찍고 넘어가도 된다.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 5 : 킬러 전략
+═══════════════════════════════════════════════ -->
+<section id="killer" class="section appear">
+  <div class="section-header">
+    <div class="section-num">SECTION 05</div>
+    <h2 class="section-title">킬러 전략 — 전략적 포기가 점수를 올린다</h2>
+    <p class="section-desc">
+      70점대 학생이 비문학 킬러 3점을 지금 당장 다 맞힐 수는 없다. 킬러에서 시간을 낭비하다 2점짜리를 놓치는 것이 훨씬 큰 손해다.
+    </p>
+  </div>
+
+  <div class="alert alert-red">
+    <span class="alert-icon">⚠</span>
+    <span>포기는 실력 없음이 아니다. <strong>점수 최대화를 위한 전략적 판단이다.</strong> 최상위권도 킬러 포기 판단을 한다. 이것을 납득해야 실전에서 실행할 수 있다.</span>
+  </div>
+
+  <!-- 킬러 현황 -->
+  <div class="card">
+    <div class="card-label">킬러 문항 수학적 분석</div>
+    <div class="grid-3" style="margin-top:8px">
+      <div style="text-align:center;padding:12px">
+        <div style="font-size:32px;font-weight:700;color:var(--red);font-family:var(--serif)">3~4개</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px">비문학 내 3점 킬러 수</div>
+      </div>
+      <div style="text-align:center;padding:12px">
+        <div style="font-size:32px;font-weight:700;color:var(--orange);font-family:var(--serif)">5~8분</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px">킬러 1개 평균 소요 시간</div>
+      </div>
+      <div style="text-align:center;padding:12px">
+        <div style="font-size:32px;font-weight:700;color:var(--green);font-family:var(--serif)">6점 이익</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px">킬러 포기 시 보전 가능 점수</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="alert alert-amber" style="margin:0">
+      <span class="alert-icon">⚡</span>
+      <span>3점짜리 1개 맞히려고 8분 쓰는 동안 2점짜리 3개(6점)를 놓치면 오히려 -3점이다. 수학적으로 계산해야 한다.</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:14px">
+    <!-- 즉시 포기 신호 -->
+    <div class="card">
+      <div class="card-label">즉시 포기 신호 — 하나라도 해당하면 넘겨라</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div class="kill-signal">
+          <div class="kill-icon">1</div>
+          <div class="kill-text">지문을 2번 읽어도 <strong>무슨 원리인지 모르겠다</strong></div>
+        </div>
+        <div class="kill-signal">
+          <div class="kill-icon">2</div>
+          <div class="kill-text">선지 5개가 <strong>다 맞는 것 같다</strong></div>
+        </div>
+        <div class="kill-signal">
+          <div class="kill-icon">3</div>
+          <div class="kill-text">이 문제에서 이미 <strong>2분 30초가 지났다</strong></div>
+        </div>
+        <div class="kill-signal" style="border:none">
+          <div class="kill-icon">4</div>
+          <div class="kill-text">남은 시간 15분 미만인데 <strong>지문이 1개 이상 남아 있다</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 포기 후 처리 -->
+    <div class="card">
+      <div class="card-label">포기 후 처리 절차</div>
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-num accent">1</div>
+          <div class="step-body"><strong>△ 표시:</strong> 해당 문제 번호 옆에 △ 표시하고 즉시 다음 문제로 넘어간다. 0.5초 이상 머뭇거리지 않는다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num accent">2</div>
+          <div class="step-body"><strong>나머지 완료:</strong> 나머지 모든 문제를 다 풀고 시간이 남으면 △ 문제로 돌아온다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num accent">3</div>
+          <div class="step-body"><strong>마킹 의무화:</strong> 돌아올 시간이 없어도 반드시 하나를 찍고 끝낸다. 빈칸은 무조건 0점이다.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num accent">4</div>
+          <div class="step-body"><strong>감정 차단:</strong> 포기하고 나서 "그거 틀렸을 것 같은데" 생각을 끊는다. 다음 문제에 집중한다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 킬러 도전 조건 -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-label">킬러에 도전할 수 있는 조건 — 반드시 이 조건일 때만</div>
+    <div class="trow">
+      <div class="tcol-label" style="color:var(--green)">✓ 조건 1</div>
+      <div class="tcol-body">나머지 문제를 이미 다 풀었고 시간이 <strong>5분 이상</strong> 남아 있다</div>
+    </div>
+    <div class="trow">
+      <div class="tcol-label" style="color:var(--green)">✓ 조건 2</div>
+      <div class="tcol-body">지문은 이해했고 <strong>선지 2개까지 좁혀놓은 상태</strong>다</div>
+    </div>
+    <div class="trow" style="border-bottom:none">
+      <div class="tcol-label" style="color:var(--green)">✓ 조건 3</div>
+      <div class="tcol-body">해당 분야(과학·기술 등)가 <strong>자신의 확실한 강점 영역</strong>이다</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 6 : 단계별 훈련
+═══════════════════════════════════════════════ -->
+<section id="drill" class="section appear">
+  <div class="section-header">
+    <div class="section-num">SECTION 06</div>
+    <h2 class="section-title">단계별 훈련법 — 주차별 구체적 실천 계획</h2>
+    <p class="section-desc">
+      실전 전략을 알았다고 점수가 바로 오르지 않는다. 훈련으로 습관이 되어야 시험장에서 자동으로 실행된다. 아래 계획을 수능까지 남은 기간에 맞게 적용한다.
+    </p>
+  </div>
+
+  <!-- 수능까지 기간 선택 -->
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-label">수능까지 남은 기간 선택</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="tab-btn active" onclick="setPhase('all', this)" style="border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px">전체 보기</button>
+      <button class="tab-btn" onclick="setPhase('2m', this)" style="border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px">2개월 이하</button>
+      <button class="tab-btn" onclick="setPhase('3m', this)" style="border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px">3개월 내외</button>
+      <button class="tab-btn" onclick="setPhase('6m', this)" style="border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px">6개월 이상</button>
+    </div>
+  </div>
+
+  <div class="phase-grid" id="phaseGrid">
+
+    <div class="phase-item" data-phase="2m 3m 6m">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-week">PHASE 1 · 즉시 적용 (1~2주차)</div>
+        <div class="phase-title">독해 루틴 설치 + 시간 측정 시작</div>
+        <div class="phase-tasks">
+          <div class="phase-task">매일 비문학 지문 1개를 타이머 켜고 실전 조건으로 푼다. 목표 시간: 지문당 12분 이내.</div>
+          <div class="phase-task">풀면서 지문으로 돌아간 횟수를 옆에 숫자로 기록한다. 이 숫자가 줄어드는 것을 목표로 삼는다.</div>
+          <div class="phase-task">첫 문단 공략법(화제 메모, 방향 예측, 핵심어 표시)을 매 지문마다 의식적으로 실행한다.</div>
+          <div class="phase-task">오늘부터 대립 개념 ↔, 조건 ★ 표시를 모든 지문에서 시작한다. 처음에는 느려도 괜찮다.</div>
+          <div class="phase-task">풀이 순서를 즉시 교체: 화작·언매 → 문학 → 비문학(독서론 → 복합 → 인사 → 과기술) 순으로.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item" data-phase="2m 3m 6m">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-week">PHASE 2 · 기출 분석 시작 (2~4주차)</div>
+        <div class="phase-title">평가원 기출 지문 완전 해부 훈련</div>
+        <div class="phase-tasks">
+          <div class="phase-task">평가원 기출 지문 하루 1개를 시간 제한 없이 완전 분석한다. 많은 양보다 1개를 완벽하게 하는 것이 핵심이다.</div>
+          <div class="phase-task">분석 순서: ① 실전처럼 풀기(타이머) → ② 시간 제한 없이 재독·해부 → ③ 해설지로 출제 의도 확인 → ④ 내가 어느 단계에서 틀렸는지 원인 분류.</div>
+          <div class="phase-task">틀린 문제마다 "정답이 지문 몇 번째 문단 몇 번째 문장인가"를 찾는다. 이 훈련이 선지 처리 속도를 올린다.</div>
+          <div class="phase-task">오답 분류: "독해 실패" / "선지 오판" / "킬러 시간 낭비" 중 어느 유형인지 구분해서 노트에 기록한다.</div>
+          <div class="phase-task">인강은 내 독해와 전문가 독해를 비교하는 용도로만 쓴다. 반드시 스스로 먼저 풀고 나서 강의를 확인한다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item" data-phase="3m 6m">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-week">PHASE 3 · 약점 집중 공략 (5~8주차)</div>
+        <div class="phase-title">분야별 약점 진단 및 집중 훈련</div>
+        <div class="phase-tasks">
+          <div class="phase-task">어느 분야(과학/기술/법/경제/인문)에서 시간이 가장 오래 걸리는지 기출 분석 기록을 보고 파악한다.</div>
+          <div class="phase-task">약점 분야 지문만 모아서 주 3회 집중 훈련한다. 균등 훈련보다 약점 집중이 훨씬 효율적이다.</div>
+          <div class="phase-task">과학·기술이 약하다면 '메커니즘 흐름도 그리기' 훈련을 추가한다. 지문 읽으면서 입력→과정→출력을 화살표로 그린다.</div>
+          <div class="phase-task">선지 오답 유형 중 자신이 가장 많이 걸리는 유형을 파악하고 그 유형만 의식적으로 체크하는 습관을 만든다.</div>
+          <div class="phase-task">킬러 포기 훈련: 실전 모의고사를 풀 때 의도적으로 킬러 1개를 2분 30초에 끊고 넘기는 연습을 한다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item" data-phase="6m">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-week">PHASE 4 · 실전 감각 강화 (9~16주차)</div>
+        <div class="phase-title">실전 모의고사 + 시간 관리 안정화</div>
+        <div class="phase-tasks">
+          <div class="phase-task">주 2회 이상 실제 수능 시험 조건(80분 타이머, 시험장 느낌)으로 전 영역 모의고사를 푼다.</div>
+          <div class="phase-task">매 모의고사 후 "지문 재독 횟수 합계", "킬러 소비 시간", "영역별 소요 시간"을 기록하고 그래프로 추적한다.</div>
+          <div class="phase-task">사설 N제는 실전 감각 유지 목적으로만 쓴다. 기출 분석이 여전히 중심이어야 한다.</div>
+          <div class="phase-task">다양한 풀이 순서를 실험해보고 자신에게 최적화된 순서를 확정한다. 수능 2달 전까지 순서를 확정해야 한다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item" data-phase="2m 3m 6m">
+      <div class="phase-left">
+        <div class="phase-dot" style="background:var(--red)"></div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-week" style="color:var(--red)">PHASE 5 · 수능 직전 2주</div>
+        <div class="phase-title">새로운 공부 금지 — 안정화와 컨디션</div>
+        <div class="phase-tasks">
+          <div class="phase-task">새로운 교재, 새로운 강의, 새로운 방법론은 절대 시작하지 않는다. 혼란만 만든다.</div>
+          <div class="phase-task">지금까지 풀었던 기출 중 오답을 다시 보면서 "이건 이렇게 풀어야 했다"를 복기한다.</div>
+          <div class="phase-task">독해 루틴 4가지(화제 메모·대립 표시·지시어 연결·문단 요약)를 매일 지문 1개로 점검한다.</div>
+          <div class="phase-task">수능 당일 풀이 순서와 시간 배분을 확정하고 반복 각인한다. 시험장에서 결정하면 늦다.</div>
+          <div class="phase-task">수면, 식사, 컨디션 관리가 마지막 2주의 가장 중요한 공부다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item" data-phase="2m 3m 6m">
+      <div class="phase-left">
+        <div class="phase-dot" style="background:var(--accent)"></div>
+      </div>
+      <div class="phase-right" style="padding-bottom:0">
+        <div class="phase-week" style="color:var(--accent)">D-DAY · 수능 당일</div>
+        <div class="phase-title">실행하는 것 하나만 생각한다</div>
+        <div class="phase-tasks">
+          <div class="phase-task">시험지 받으면 시간 배분표를 머릿속으로 한 번 확인한다: 화작(15) → 문학(20) → 비문학(38) → 검토(7)</div>
+          <div class="phase-task">첫 지문에서 긴장해서 느리더라도 루틴은 그대로 실행한다. 루틴이 흔들리면 전체가 흔들린다.</div>
+          <div class="phase-task">킬러 포기 신호가 오면 주저 없이 △ 표시하고 넘어간다. 지금까지 훈련한 대로만 한다.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 하지 말아야 할 것들 -->
+  <div class="card" style="margin-top:32px">
+    <div class="card-label">절대 하지 말아야 할 훈련 방식</div>
+    <div class="pattern-grid">
+      <div class="pattern-card">
+        <div class="pattern-type" style="color:var(--red)">❌ 양치기</div>
+        <div class="pattern-body">많이 푸는 것이 목적. 잘못된 독해 습관을 빠르게 반복 강화할 뿐이다. 분석 없는 풀이는 시간 낭비다.</div>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-type" style="color:var(--red)">❌ 인강 먼저 보기</div>
+        <div class="pattern-body">스스로 생각하는 과정이 사라진다. 반드시 먼저 풀고, 강의는 비교·확인 용도로만 쓴다.</div>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-type" style="color:var(--red)">❌ 시간 재지 않고 풀기</div>
+        <div class="pattern-body">실전 감각이 생기지 않는다. 편하게 풀어서 맞히면 의미가 없다. 반드시 타이머를 써야 한다.</div>
+      </div>
+      <div class="pattern-card">
+        <div class="pattern-type" style="color:var(--red)">❌ 정답만 확인</div>
+        <div class="pattern-body">틀린 이유 분석 없이 정답만 보면 같은 패턴에서 계속 틀린다. 원인 분류가 훈련의 핵심이다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 현실적 기대치 -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-label">현실적 기대치 — 과장 없이 솔직하게</div>
+    <div class="alert alert-red" style="margin-bottom:16px">
+      <span class="alert-icon">⚠</span>
+      <span>2주 만에 점수가 안 오른다고 방법을 바꾸면 안 된다. 독해력은 습관이 정착된 후에 점수에 반영된다. 루틴이 자동화되는 데 최소 4주가 필요하다.</span>
+    </div>
+    <div class="trow">
+      <div class="tcol-label" style="color:var(--orange);font-size:14px;font-weight:700">4~6주</div>
+      <div class="tcol-body">독해 루틴 + 시간 배분 습관화 완료. 점수 변화가 보이기 전 단계지만 재독 횟수가 눈에 띄게 줄어든다.</div>
+      <div class="tcol-badge"><span class="badge badge-amber">루틴 정착</span></div>
+    </div>
+    <div class="trow">
+      <div class="tcol-label" style="color:var(--blue);font-size:14px;font-weight:700">2~3개월</div>
+      <div class="tcol-body">2~3등급 → 1~2등급 안착. 기출 분석이 병행될 때 현실적으로 달성 가능한 목표다.</div>
+      <div class="tcol-badge"><span class="badge badge-blue">등급 상승</span></div>
+    </div>
+    <div class="trow" style="border-bottom:none">
+      <div class="tcol-label" style="color:var(--red);font-size:14px;font-weight:700">주의</div>
+      <div class="tcol-body">단기간 억지로 올리려고 방법을 계속 바꾸면 어떤 방법도 효과가 없다. 선택한 방법을 최소 4주는 유지해야 효과를 알 수 있다.</div>
+      <div class="tcol-badge"><span class="badge badge-red">경고</span></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <p class="footer-text">
+    <span class="footer-em">수능 비문학 시간관리 완전 전략</span><br>
+    70점대 수험생 · 고3 · N수생을 위한 실전 가이드<br>
+    전문가 방법론 기반 · 기출 분석 및 수험생 증언 종합
+  </p>
+</footer>
+
+</div><!-- .wrap -->
+
+<script>
+/* ── 탭 전환 ── */
+function switchTab(group, id, btn) {
+  document.querySelectorAll('[id^="'+group+'-"]').forEach(p => p.classList.remove('active'));
+  document.getElementById(group+'-'+id).classList.add('active');
+  btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── 자가진단 체크 ── */
+function toggleCheck(item) {
+  const box = item.querySelector('.check-box');
+  box.classList.toggle('on');
+  updateDiag();
+}
+function updateDiag() {
+  const cnt = document.querySelectorAll('.check-box.on').length;
+  const score = document.getElementById('diagScore');
+  const title = document.getElementById('diagTitle');
+  const desc  = document.getElementById('diagDesc');
+  const badge = document.getElementById('diagBadge');
+  score.textContent = cnt;
+  if (cnt === 0) {
+    score.style.color = 'var(--text-muted)';
+    title.textContent = '항목을 체크하면 진단 결과가 표시됩니다';
+    desc.textContent = '위 체크리스트에서 해당 항목을 선택하세요.';
+    badge.innerHTML = '';
+  } else if (cnt >= 4) {
+    score.style.color = 'var(--red)';
+    title.textContent = '독해 습관 전면 교정이 먼저다';
+    desc.textContent = '빠르게 읽는 기술보다 독해 루틴 자체를 바꾸는 것이 시급하다. SECTION 03 독해 루틴부터 시작하고 그 이후에 시간 배분 전략을 적용한다.';
+    badge.innerHTML = '<span class="badge badge-red">긴급 교정</span>';
+  } else if (cnt >= 2) {
+    score.style.color = 'var(--orange)';
+    title.textContent = '특정 구간에서 시간이 새고 있다';
+    desc.textContent = '독해 기본기는 있지만 선지 처리나 킬러 대응에서 시간 낭비가 크다. SECTION 04, 05를 집중적으로 교정하면 2~4주 내 개선 가능하다.';
+    badge.innerHTML = '<span class="badge badge-amber">집중 교정</span>';
+  } else {
+    score.style.color = 'var(--green)';
+    title.textContent = '전략 조정만으로 1등급이 보인다';
+    desc.textContent = '기본 독해력은 충분히 갖춰진 상태다. 시간 배분과 킬러 전략 조정에 집중하면 충분하다. SECTION 02, 05를 먼저 적용하라.';
+    badge.innerHTML = '<span class="badge badge-green">전략 조정</span>';
+  }
+}
+
+/* ── 훈련 페이즈 필터 ── */
+function setPhase(key, btn) {
+  document.querySelectorAll('#phaseGrid .phase-item').forEach(el => {
+    if (key === 'all') {
+      el.style.display = 'flex';
+    } else {
+      const phases = el.getAttribute('data-phase') || '';
+      el.style.display = phases.includes(key) ? 'flex' : 'none';
+    }
+  });
+  document.querySelectorAll('#phaseGrid').length;
+  btn.closest('.card').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── 네비게이션 활성 표시 ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.nav-link[href="#'+e.target.id+'"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+
+/* ── 스크롤 애니메이션 ── */
+const appearEls = document.querySelectorAll('.appear');
+const appearObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+appearEls.forEach(el => appearObs.observe(el));
+</script>
+</body>
+</html>
